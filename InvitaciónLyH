@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lourdes & Hernán — Nuestra Boda</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Great Vibes (Caligráfica), Cormorant Garamond (Serif clásica), Lato (Sans limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'boda-marron': '#79523D',
+                        'boda-marron-oscuro': '#63412E',
+                        'boda-crema': '#EDE5D6',
+                        'boda-crema-claro': '#F5F0E6',
+                        'boda-bronce': '#A47C52',
+                        'boda-texto': '#2C241E',
+                    },
+                    fontFamily: {
+                        'script': ['"Great Vibes"', 'cursive'],
+                        'serif': ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        'sans': ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animaciones suaves de aparición al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animación flotante sutil para la flecha */
+        @keyframes floatDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+        .animate-float {
+            animation: floatDown 2.2s ease-in-out infinite;
+        }
+
+        /* Textura sutil de papel artesanal */
+        .paper-texture {
+            background-image: radial-gradient(rgba(44, 36, 30, 0.035) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="font-sans text-boda-texto bg-boda-crema antialiased selection:bg-boda-bronce selection:text-white overflow-x-hidden">
+
+    <!-- ==================== 1. PORTADA (HERO SECTION) ==================== -->
+    <header class="relative min-h-screen w-full bg-boda-marron text-boda-crema flex flex-col items-center justify-center px-6 py-16 overflow-hidden">
+        <!-- Marco interior sutil decorativo -->
+        <div class="absolute inset-4 sm:inset-8 border border-boda-crema/20 rounded-2xl pointer-events-none"></div>
+
+        <!-- Contenido Central de Portada -->
+        <div class="relative z-10 max-w-2xl mx-auto text-center flex flex-col items-center my-auto">
+            <span class="uppercase tracking-[0.35em] text-xs sm:text-sm text-boda-crema/80 mb-6 font-light">
+                ¡Nos casamos!
+            </span>
+
+            <!-- Nombres en fuente caligráfica -->
+            <h1 class="font-script text-6xl sm:text-8xl md:text-9xl text-boda-crema leading-[0.95] drop-shadow-sm mb-8">
+                Lourdes &amp;<br>
+                <span class="inline-block mt-1 sm:mt-2">Hernan</span>
+            </h1>
+
+            <!-- Línea divisoria delicada -->
+            <div class="w-16 h-[1px] bg-boda-crema/40 mb-8"></div>
+
+            <!-- Mensaje principal (con ortografía cuidada) -->
+            <p class="font-serif text-xl sm:text-2xl md:text-3xl text-boda-crema/95 font-normal leading-relaxed max-w-lg">
+                Nos casamos y queremos que seas parte de este momento tan importante para nosotros
+            </p>
+        </div>
+
+        <!-- Ilustraciones decorativas en esquina inferior derecha (Corazón lineal + Rosa) -->
+        <div class="absolute bottom-8 right-6 sm:bottom-12 sm:right-14 flex items-end gap-2 sm:gap-3 opacity-90 pointer-events-none">
+            <!-- Corazón doble lineal estilo trazo a mano -->
+            <svg class="w-12 h-12 sm:w-16 sm:h-16 text-[#1E1612]" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M50 85 C50 85 15 60 15 35 C15 20 28 13 40 20 C46 23 50 30 50 30 C50 30 54 23 60 20 C72 13 85 20 85 35 C85 60 50 85 50 85 Z"/>
+                <path d="M52 82 C52 82 19 57 20 33 C21 19 33 14 44 21 C49 24 52 31 52 31 C52 31 56 22 63 18 C75 12 88 21 86 36 C83 59 52 82 52 82 Z" opacity="0.75"/>
+            </svg>
+
+            <!-- Ilustración delicada de rosa -->
+            <svg class="w-14 h-20 sm:w-16 sm:h-24" viewBox="0 0 80 120" fill="none">
+                <!-- Tallo y hojas en verde salvia apagado -->
+                <path d="M42 46 C40 68 36 92 31 114" stroke="#9AA396" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M39 68 C28 65 20 69 17 75 C25 77 33 74 39 68 Z" fill="#7D8779"/>
+                <path d="M38 76 C50 72 60 76 63 83 C54 85 45 82 38 76 Z" fill="#8C9688"/>
+                <path d="M36 88 C25 87 18 92 16 98 C24 99 31 95 36 88 Z" fill="#6F796B"/>
+                <path d="M35 94 C46 92 54 96 56 102 C48 103 41 100 35 94 Z" fill="#7D8779"/>
+                <!-- Capullo de rosa tono durazno/crema -->
+                <path d="M27 32 C25 20 33 12 43 13 C53 14 60 22 57 34 C54 44 45 48 41 48 C36 48 29 42 27 32 Z" fill="#F3D6C6"/>
+                <path d="M30 28 C32 19 42 16 49 21 C54 25 53 34 46 37 C39 40 31 35 30 28 Z" fill="#E8BFA9"/>
+                <path d="M35 25 C37 20 44 19 47 23 C49 26 47 31 42 32 C38 32 34 29 35 25 Z" fill="#D9A68E"/>
+                <path d="M27 33 C33 38 44 40 56 34 C52 44 45 48 41 48 C36 48 30 42 27 33 Z" fill="#F7E3D7"/>
+            </svg>
+        </div>
+
+        <!-- Botón deslizar hacia abajo -->
+        <a href="#detalles" class="relative z-10 mt-8 inline-flex flex-col items-center text-boda-crema/85 hover:text-white transition-colors group">
+            <span class="text-xs uppercase tracking-[0.25em] mb-2">Ver detalles</span>
+            <span class="w-9 h-9 rounded-full border border-boda-crema/30 flex items-center justify-center group-hover:border-boda-crema/70 transition-colors animate-float">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </span>
+        </a>
+    </header>
+
+    <!-- ==================== 2. CUENTA REGRESIVA ==================== -->
+    <section class="bg-boda-crema-claro border-b border-boda-bronce/20 py-10 px-4">
+        <div class="max-w-3xl mx-auto text-center reveal">
+            <p class="font-serif italic text-xl sm:text-2xl text-boda-marron mb-5">Falta muy poco para el gran día</p>
+            <div id="countdown" class="grid grid-cols-4 gap-2 sm:gap-6 max-w-md sm:max-w-xl mx-auto">
+                <div class="bg-white/80 backdrop-blur-sm border border-boda-bronce/25 rounded-2xl py-3 sm:py-4 px-2 shadow-sm">
+                    <span id="cd-days" class="block font-serif text-3xl sm:text-5xl font-semibold text-boda-marron">00</span>
+                    <span class="text-[11px] sm:text-xs uppercase tracking-widest text-boda-texto/70 mt-1 block">Días</span>
+                </div>
+                <div class="bg-white/80 backdrop-blur-sm border border-boda-bronce/25 rounded-2xl py-3 sm:py-4 px-2 shadow-sm">
+                    <span id="cd-hours" class="block font-serif text-3xl sm:text-5xl font-semibold text-boda-marron">00</span>
+                    <span class="text-[11px] sm:text-xs uppercase tracking-widest text-boda-texto/70 mt-1 block">Horas</span>
+                </div>
+                <div class="bg-white/80 backdrop-blur-sm border border-boda-bronce/25 rounded-2xl py-3 sm:py-4 px-2 shadow-sm">
+                    <span id="cd-minutes" class="block font-serif text-3xl sm:text-5xl font-semibold text-boda-marron">00</span>
+                    <span class="text-[11px] sm:text-xs uppercase tracking-widest text-boda-texto/70 mt-1 block">Min</span>
+                </div>
+                <div class="bg-white/80 backdrop-blur-sm border border-boda-bronce/25 rounded-2xl py-3 sm:py-4 px-2 shadow-sm">
+                    <span id="cd-seconds" class="block font-serif text-3xl sm:text-5xl font-semibold text-boda-marron">00</span>
+                    <span class="text-[11px] sm:text-xs uppercase tracking-widest text-boda-texto/70 mt-1 block">Seg</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. DETALLES DEL EVENTO ==================== -->
+    <main id="detalles" class="paper-texture py-16 sm:py-24 px-5 sm:px-8">
+        <div class="max-w-3xl mx-auto text-center">
+
+            <!-- BLOQUE 1: CEREMONIA RELIGIOSA -->
+            <section class="reveal">
+                <h2 class="font-serif text-lg sm:text-xl font-bold tracking-[0.22em] uppercase text-boda-texto mb-6">
+                    Ceremonia Religiosa
+                </h2>
+
+                <!-- Bloque de Fecha estilo Tarjeta Clásica -->
+                <div class="inline-flex flex-col items-center my-2">
+                    <span class="font-serif text-2xl sm:text-3xl tracking-[0.18em] uppercase text-boda-texto font-medium">
+                        Febrero
+                    </span>
+
+                    <div class="flex items-center justify-center gap-3 sm:gap-6 my-1">
+                        <!-- Sábado con líneas arriba y abajo -->
+                        <div class="border-t border-b border-boda-bronce/60 py-1.5 px-3 sm:px-5">
+                            <span class="font-serif text-sm sm:text-lg tracking-[0.18em] uppercase text-boda-texto">
+                                Sábado
+                            </span>
+                        </div>
+
+                        <!-- Número 27 grande en serif itálica elegante -->
+                        <span class="font-serif italic text-6xl sm:text-7xl font-normal text-boda-texto leading-none px-1">
+                            27
+                        </span>
+
+                        <!-- Hora con líneas arriba y abajo -->
+                        <div class="border-t border-b border-boda-bronce/60 py-1.5 px-3 sm:px-5">
+                            <span class="font-serif text-sm sm:text-lg tracking-[0.14em] uppercase text-boda-texto">
+                                10:30 A. M.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lugar y Dirección Ceremonia -->
+                <div class="mt-6 space-y-1.5">
+                    <p class="font-serif text-xl sm:text-2xl uppercase tracking-wide text-boda-texto font-medium">
+                        Parroquia San Antonio y Santa Clara
+                    </p>
+                    <p class="font-serif text-lg sm:text-xl uppercase tracking-wider text-boda-texto/85">
+                        Canelones 1660, Montevideo
+                    </p>
+                </div>
+
+                <!-- Botones de Acción Rápida Ceremonia -->
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Parroquia+San+Antonio+y+Santa+Clara+Canelones+1660+Montevideo" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-boda-marron text-boda-crema text-xs sm:text-sm uppercase tracking-wider hover:bg-boda-marron-oscuro transition-all shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        Cómo llegar
+                    </a>
+
+                    <button type="button" onclick="descargarCalendario()"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-boda-marron text-boda-marron text-xs sm:text-sm uppercase tracking-wider hover:bg-boda-marron hover:text-boda-crema transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        Agendar fecha
+                    </button>
+                </div>
+            </section>
+
+            <!-- SEPARADOR ORNAMENTAL CLÁSICO -->
+            <div class="my-14 sm:my-16 flex justify-center reveal" aria-hidden="true">
+                <svg class="w-64 sm:w-80 h-10 text-boda-bronce" viewBox="0 0 320 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                    <!-- Espiral izquierda -->
+                    <path d="M145 20 C135 10, 118 10, 108 20 C95 32, 60 32, 42 20 C32 13, 25 16, 27 22 C29 27, 36 25, 35 20"/>
+                    <path d="M138 22 C130 16, 120 17, 115 23"/>
+                    <!-- Flor de lis / detalle central -->
+                    <path d="M160 11 C157 16, 157 21, 160 24 C163 21, 163 16, 160 11 Z" fill="currentColor"/>
+                    <path d="M153 18 C150 20, 151 24, 155 24 C156 22, 155 19, 153 18 Z" fill="currentColor"/>
+                    <path d="M167 18 C170 20, 169 24, 165 24 C164 22, 165 19, 167 18 Z" fill="currentColor"/>
+                    <!-- Espiral derecha -->
+                    <path d="M175 20 C185 10, 202 10, 212 20 C225 32, 260 32, 278 20 C288 13, 295 16, 293 22 C291 27, 284 25, 285 20"/>
+                    <path d="M182 22 C190 16, 200 17, 205 23"/>
+                </svg>
+            </div>
+
+            <!-- BLOQUE 2: BRINDIS -->
+            <section class="reveal">
+                <h2 class="font-serif text-lg sm:text-xl font-bold tracking-[0.22em] uppercase text-boda-texto mb-5">
+                    Brindis
+                </h2>
+
+                <p class="font-serif text-xl sm:text-2xl uppercase leading-relaxed text-boda-texto max-w-2xl mx-auto">
+                    Luego de la ceremonia, te esperamos para celebrar juntos en <span class="font-semibold text-boda-marron">Barbacoa del Zoo</span>
+                </p>
+
+                <p class="font-serif text-lg sm:text-xl uppercase tracking-wider text-boda-texto/85 mt-2">
+                    Dr. José Bado 3172, Montevideo
+                </p>
+
+                <div class="mt-6">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Dr.+Jos%C3%A9+Bado+3172+Montevideo" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-boda-marron text-boda-crema text-xs sm:text-sm uppercase tracking-wider hover:bg-boda-marron-oscuro transition-all shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        Cómo llegar al brindis
+                    </a>
+                </div>
+            </section>
+
+            <!-- BLOQUE 3: VESTIMENTA -->
+            <section class="mt-16 sm:mt-20 reveal">
+                <div class="inline-block border-y border-boda-bronce/50 py-3 px-8 sm:px-12 bg-white/50 rounded-xl">
+                    <p class="font-serif text-base sm:text-lg font-bold tracking-[0.2em] uppercase text-boda-texto">
+                        Vestimenta: <span class="font-normal text-boda-marron">Semiformal</span>
+                    </p>
+                </div>
+            </section>
+
+            <!-- ==================== 4. CONFIRMACIÓN DE ASISTENCIA (RSVP) ==================== -->
+            <section id="rsvp" class="mt-20 sm:mt-24 reveal">
+                <div class="bg-boda-crema-claro border border-boda-bronce/30 rounded-3xl p-7 sm:p-12 shadow-sm max-w-xl mx-auto text-left">
+                    <div class="text-center mb-8">
+                        <span class="font-script text-4xl sm:text-5xl text-boda-marron block mb-1">Confirmar Asistencia</span>
+                        <p class="font-serif text-lg text-boda-texto/80">
+                            Tu presencia es nuestro mejor regalo. Por favor confirmá si nos acompañás.
+                        </p>
+                    </div>
+
+                    <!-- Formulario RSVP -->
+                    <form id="rsvp-form" class="space-y-5">
+                        <div>
+                            <label for="guest-name" class="block text-xs uppercase tracking-wider text-boda-texto/80 font-bold mb-2">
+                                Nombre y Apellido *
+                            </label>
+                            <input type="text" id="guest-name" required placeholder="Ej. María González"
+                                   class="w-full px-4 py-3 rounded-xl bg-white border border-boda-bronce/30 text-boda-texto focus:outline-none focus:border-boda-marron transition-colors">
+                        </div>
+
+                        <div>
+                            <span class="block text-xs uppercase tracking-wider text-boda-texto/80 font-bold mb-2">
+                                ¿Vas a asistir? *
+                            </span>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="attendance" value="si" checked class="peer sr-only">
+                                    <div class="text-center py-3 px-4 rounded-xl border border-boda-bronce/30 bg-white text-sm font-medium peer-checked:bg-boda-marron peer-checked:text-boda-crema peer-checked:border-boda-marron transition-all">
+                                        ¡Sí, ahí estaré!
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="attendance" value="no" class="peer sr-only">
+                                    <div class="text-center py-3 px-4 rounded-xl border border-boda-bronce/30 bg-white text-sm font-medium peer-checked:bg-boda-marron peer-checked:text-boda-crema peer-checked:border-boda-marron transition-all">
+                                        No podré asistir
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="guests-count-wrapper">
+                            <label for="guests-count" class="block text-xs uppercase tracking-wider text-boda-texto/80 font-bold mb-2">
+                                Cantidad de personas (incluyéndote)
+                            </label>
+                            <select id="guests-count"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-boda-bronce/30 text-boda-texto focus:outline-none focus:border-boda-marron transition-colors">
+                                <option value="1">1 persona</option>
+                                <option value="2">2 personas</option>
+                                <option value="3">3 personas</option>
+                                <option value="4">4 personas</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="guest-message" class="block text-xs uppercase tracking-wider text-boda-texto/80 font-bold mb-2">
+                                Mensaje para los novios (opcional)
+                            </label>
+                            <textarea id="guest-message" rows="3" placeholder="Escribí unas palabras o aclaraciones alimentarias..."
+                                      class="w-full px-4 py-3 rounded-xl bg-white border border-boda-bronce/30 text-boda-texto focus:outline-none focus:border-boda-marron transition-colors resize-none"></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full py-3.5 px-6 rounded-full bg-boda-marron text-boda-crema text-sm uppercase tracking-[0.2em] font-bold hover:bg-boda-marron-oscuro transition-all shadow-md mt-2">
+                            Enviar confirmación
+                        </button>
+                    </form>
+
+                    <!-- Estado de Confirmación Enviada -->
+                    <div id="rsvp-success" class="hidden text-center py-6 space-y-4">
+                        <div class="w-14 h-14 rounded-full bg-boda-marron/15 text-boda-marron flex items-center justify-center mx-auto">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl text-boda-marron font-semibold" id="success-title">
+                            ¡Muchas gracias por confirmar!
+                        </h3>
+                        <p class="text-boda-texto/85 text-sm sm:text-base leading-relaxed" id="success-body">
+                            Registramos tu respuesta con mucho cariño. ¡Nos vemos el 27 de febrero!
+                        </p>
+                        <button type="button" onclick="resetRsvp()" class="text-xs uppercase tracking-wider text-boda-marron underline hover:text-boda-marron-oscuro pt-2">
+                            Modificar mi respuesta
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-boda-marron text-boda-crema/90 py-10 px-6 text-center">
+        <p class="font-script text-4xl sm:text-5xl text-boda-crema mb-2">Lourdes &amp; Hernan</p>
+        <p class="font-serif text-sm tracking-[0.25em] uppercase text-boda-crema/70">27 de Febrero · Montevideo</p>
+    </footer>
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-boda-texto text-boda-crema px-5 py-3 rounded-full text-xs sm:text-sm tracking-wide shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+        Evento descargado para tu calendario
+    </div>
+
+    <script>
+        // 1. Cuenta Regresiva hasta el Sábado 27 de Febrero de 2027 a las 10:30 AM (Uruguay UTC-3)
+        const targetDate = new Date('2027-02-27T10:30:00-03:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-minutes').textContent = '00';
+                document.getElementById('cd-seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 2. Animación Reveal al hacer Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 3. Descarga de archivo .ICS para Agendar Fecha
+        function descargarCalendario() {
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Boda Lourdes y Hernan//ES',
+                'BEGIN:VEVENT',
+                'DTSTART:20270227T133000Z',
+                'DTEND:20270227T180000Z',
+                'SUMMARY:Boda de Lourdes & Hernán',
+                'DESCRIPTION:Ceremonia Religiosa en Parroquia San Antonio y Santa Clara (10:30 AM) y luego Brindis en Barbacoa del Zoo (Dr. José Bado 3172). Vestimenta: Semiformal.',
+                'LOCATION:Parroquia San Antonio y Santa Clara, Canelones 1660, Montevideo',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'Boda_Lourdes_y_Hernan.ics');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 3200);
+        }
+
+        // 4. Lógica del Formulario RSVP
+        const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
+        const guestsWrapper = document.getElementById('guests-count-wrapper');
+
+        attendanceRadios.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if (e.target.value === 'no') {
+                    guestsWrapper.classList.add('hidden');
+                } else {
+                    guestsWrapper.classList.remove('hidden');
+                }
+            });
+        });
+
+        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('guest-name').value.trim();
+            const attendance = document.querySelector('input[name="attendance"]:checked').value;
+            const count = document.getElementById('guests-count').value;
+
+            const titleEl = document.getElementById('success-title');
+            const bodyEl = document.getElementById('success-body');
+
+            if (attendance === 'si') {
+                titleEl.textContent = `¡Gracias, ${name}!`;
+                bodyEl.textContent = `Confirmamos tu asistencia (${count} ${count === '1' ? 'persona' : 'personas'}). ¡Qué alegría compartir este momento juntos!`;
+            } else {
+                titleEl.textContent = `¡Gracias por avisarnos, ${name}!`;
+                bodyEl.textContent = 'Lamentamos que no puedas acompañarnos, pero agradecemos mucho tu cariño y buenos deseos.';
+            }
+
+            this.classList.add('hidden');
+            document.getElementById('rsvp-success').classList.remove('hidden');
+        });
+
+        function resetRsvp() {
+            document.getElementById('rsvp-success').classList.add('hidden');
+            document.getElementById('rsvp-form').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
