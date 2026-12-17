@@ -126,32 +126,7 @@
         </a>
     </header>
 
-    <!-- ==================== 2. CUENTA REGRESIVA ==================== -->
-    <section class="bg-boda-crema-claro border-b border-boda-bronce/20 py-10 px-4">
-        <div class="max-w-3xl mx-auto text-center reveal">
-            <p class="font-serif italic text-xl sm:text-2xl text-boda-marron mb-5">Falta muy poco para el gran día</p>
-            <div id="countdown" class="grid grid-cols-4 gap-2 sm:gap-6 max-w-md sm:max-w-xl mx-auto">
-                <div class="bg-white/80 backdrop-blur-sm border border-boda-bronce/25 rounded-2xl py-3 sm:py-4 px-2 shadow-sm">
-                    <span id="cd-days" class="block font-serif text-3xl sm:text-5xl font-semibold text-boda-marron">00</span>
-                    <span class="text-[11px] sm:text-xs uppercase tracking-widest text-boda-texto/70 mt-1 block">Días</span>
-                </div>
-                <div class="bg-white/80 backdrop-blur-sm border border-boda-bronce/25 rounded-2xl py-3 sm:py-4 px-2 shadow-sm">
-                    <span id="cd-hours" class="block font-serif text-3xl sm:text-5xl font-semibold text-boda-marron">00</span>
-                    <span class="text-[11px] sm:text-xs uppercase tracking-widest text-boda-texto/70 mt-1 block">Horas</span>
-                </div>
-                <div class="bg-white/80 backdrop-blur-sm border border-boda-bronce/25 rounded-2xl py-3 sm:py-4 px-2 shadow-sm">
-                    <span id="cd-minutes" class="block font-serif text-3xl sm:text-5xl font-semibold text-boda-marron">00</span>
-                    <span class="text-[11px] sm:text-xs uppercase tracking-widest text-boda-texto/70 mt-1 block">Min</span>
-                </div>
-                <div class="bg-white/80 backdrop-blur-sm border border-boda-bronce/25 rounded-2xl py-3 sm:py-4 px-2 shadow-sm">
-                    <span id="cd-seconds" class="block font-serif text-3xl sm:text-5xl font-semibold text-boda-marron">00</span>
-                    <span class="text-[11px] sm:text-xs uppercase tracking-widest text-boda-texto/70 mt-1 block">Seg</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 3. DETALLES DEL EVENTO ==================== -->
+    <!-- ==================== 2. DETALLES DEL EVENTO ==================== -->
     <main id="detalles" class="paper-texture py-16 sm:py-24 px-5 sm:px-8">
         <div class="max-w-3xl mx-auto text-center">
 
@@ -273,7 +248,7 @@
                 </div>
             </section>
 
-            <!-- ==================== 4. CONFIRMACIÓN DE ASISTENCIA (RSVP) ==================== -->
+            <!-- ==================== 3. CONFIRMACIÓN DE ASISTENCIA (RSVP) ==================== -->
             <section id="rsvp" class="mt-20 sm:mt-24 reveal">
                 <div class="bg-boda-crema-claro border border-boda-bronce/30 rounded-3xl p-7 sm:p-12 shadow-sm max-w-xl mx-auto text-left">
                     <div class="text-center mb-8">
@@ -374,36 +349,7 @@
     </div>
 
     <script>
-        // 1. Cuenta Regresiva hasta el Sábado 27 de Febrero de 2027 a las 10:30 AM (Uruguay UTC-3)
-        const targetDate = new Date('2027-02-27T10:30:00-03:00').getTime();
-
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = targetDate - now;
-
-            if (distance <= 0) {
-                document.getElementById('cd-days').textContent = '00';
-                document.getElementById('cd-hours').textContent = '00';
-                document.getElementById('cd-minutes').textContent = '00';
-                document.getElementById('cd-seconds').textContent = '00';
-                return;
-            }
-
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
-            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
-        }
-
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-
-        // 2. Animación Reveal al hacer Scroll
+        // 1. Animación Reveal al hacer Scroll
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -414,7 +360,7 @@
 
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        // 3. Descarga de archivo .ICS para Agendar Fecha
+        // 2. Descarga de archivo .ICS para Agendar Fecha
         function descargarCalendario() {
             const icsContent = [
                 'BEGIN:VCALENDAR',
@@ -445,7 +391,7 @@
             setTimeout(() => toast.classList.add('opacity-0'), 3200);
         }
 
-        // 4. Lógica del Formulario RSVP
+        // 3. Lógica del Formulario RSVP
         const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
         const guestsWrapper = document.getElementById('guests-count-wrapper');
 
