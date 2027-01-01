@@ -428,6 +428,24 @@
 
         guestsSelect.addEventListener('change', renderCompanionInputs);
 
+        // Limitar cantidad de invitados según parámetro ?max=N en la URL
+        const params = new URLSearchParams(window.location.search);
+        const maxGuestsParam = parseInt(params.get('max'), 10);
+
+        if (!isNaN(maxGuestsParam) && maxGuestsParam >= 1 && maxGuestsParam <= 7) {
+            guestsSelect.innerHTML = '';
+            for (let i = 1; i <= maxGuestsParam; i++) {
+                const option = document.createElement('option');
+                option.value = String(i);
+                option.textContent = i === 1 ? '1 persona' : `${i} personas`;
+                guestsSelect.appendChild(option);
+            }
+            if (maxGuestsParam === 1) {
+                guestsWrapper.classList.add('hidden');
+            }
+            renderCompanionInputs();
+        }
+
         // 4. Envío del Formulario RSVP a Google Sheets
         document.getElementById('rsvp-form').addEventListener('submit', async function(e) {
             e.preventDefault();
