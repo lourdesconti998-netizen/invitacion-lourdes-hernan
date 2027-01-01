@@ -237,23 +237,15 @@
 
                     <!-- Formulario RSVP -->
                     <form id="rsvp-form" class="space-y-5">
-                        <!-- Selector de cantidad (solo se muestra si el link permite más de 1 persona) -->
-                        <div id="guests-count-wrapper">
-                            <label for="guests-count" class="block text-xs uppercase tracking-wider text-boda-texto/80 font-bold mb-2">
-                                ¿Cuántas personas van a responder?
-                            </label>
-                            <select id="guests-count"
-                                    class="w-full px-4 py-3 rounded-xl bg-white border border-boda-bronce/30 text-boda-texto focus:outline-none focus:border-boda-marron transition-colors">
-                                <option value="1">1 persona</option>
-                                <option value="2">2 personas</option>
-                                <option value="3">3 personas</option>
-                                <option value="4">4 personas</option>
-                                <option value="5">5 personas</option>
-                                <option value="6">6 personas</option>
-                                <option value="7">7 personas</option>
-                            </select>
+                     <!-- Cantidad fija según el enlace (?max=N) -->
+                        <div class="bg-white/60 border border-boda-bronce/25 rounded-xl px-4 py-3 flex items-center justify-between">
+                            <span class="text-xs uppercase tracking-wider text-boda-texto/80 font-bold">
+                                Invitación
+                            </span>
+                            <span id="fixed-guests-label" class="font-serif text-base sm:text-lg font-semibold text-boda-marron">
+                                7 personas
+                            </span>
                         </div>
-
                         <!-- Bloques individuales por cada persona -->
                         <div id="people-fields" class="space-y-4"></div>
 
@@ -347,35 +339,20 @@
             setTimeout(() => toast.classList.add('opacity-0'), 3200);
         }
 
-        // 3. Bloques individuales por persona con Asistiré / No asistiré
-        const guestsWrapper = document.getElementById('guests-count-wrapper');
-        const guestsSelect = document.getElementById('guests-count');
+      // 3. Cantidad fija según ?max=N y bloques individuales por persona
+        const fixedGuestsLabel = document.getElementById('fixed-guests-label');
         const peopleFields = document.getElementById('people-fields');
 
         const params = new URLSearchParams(window.location.search);
         const rawMax = parseInt(params.get('max'), 10);
-        const maxAllowed = (!isNaN(rawMax) && rawMax >= 1 && rawMax <= 7) ? rawMax : 7;
+        const fixedCount = (!isNaN(rawMax) && rawMax >= 1 && rawMax <= 7) ? rawMax : 7;
 
-        guestsSelect.innerHTML = '';
-        for (let i = 1; i <= maxAllowed; i++) {
-            const option = document.createElement('option');
-            option.value = String(i);
-            option.textContent = i === 1 ? '1 persona' : `${i} personas`;
-            guestsSelect.appendChild(option);
-        }
-
-        if (maxAllowed === 1) {
-            guestsWrapper.classList.add('hidden');
-            guestsSelect.value = '1';
-        } else {
-            guestsSelect.value = String(maxAllowed);
-        }
+        fixedGuestsLabel.textContent = fixedCount === 1 ? '1 persona' : `${fixedCount} personas`;
 
         function renderPeopleInputs() {
-            const total = parseInt(guestsSelect.value, 10) || 1;
             peopleFields.innerHTML = '';
 
-            for (let i = 1; i <= total; i++) {
+            for (let i = 1; i <= fixedCount; i++) {
                 const card = document.createElement('div');
                 card.className = 'bg-white/75 border border-boda-bronce/25 rounded-2xl p-4 space-y-3';
                 card.innerHTML = `
@@ -404,7 +381,6 @@
             }
         }
 
-        guestsSelect.addEventListener('change', renderPeopleInputs);
         renderPeopleInputs();
 
         // 4. Envío del Formulario RSVP a Google Sheets
