@@ -350,90 +350,94 @@
             setTimeout(() => toast.classList.add('opacity-0'), 3200);
         }
 
-        // 3. Campos dinámicos de acompañantes según cantidad de personas
-        const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
+   // 3. Bloques individuales por persona con Asistiré / No asistiré
         const guestsWrapper = document.getElementById('guests-count-wrapper');
         const guestsSelect = document.getElementById('guests-count');
-        const companionsWrapper = document.getElementById('companions-wrapper');
-        const companionsFields = document.getElementById('companions-fields');
+        const peopleFields = document.getElementById('people-fields');
 
-        function renderCompanionInputs() {
-            const isAttending = document.querySelector('input[name="attendance"]:checked').value === 'si';
-            const totalPeople = parseInt(guestsSelect.value, 10) || 1;
-            const extraGuests = isAttending ? Math.max(0, totalPeople - 1) : 0;
-
-            companionsFields.innerHTML = '';
-
-            if (extraGuests > 0) {
-                companionsWrapper.classList.remove('hidden');
-                for (let i = 1; i <= extraGuests; i++) {
-                    const div = document.createElement('div');
-                    div.innerHTML = `
-                        <label for="companion-${i}" class="block text-xs text-boda-texto/80 font-medium mb-1">
-                            Acompañante ${i} (Nombre y Apellido) *
-                        </label>
-                        <input type="text" id="companion-${i}" name="companion" required
-                               placeholder="Ej. Juan Pérez"
-                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-boda-bronce/30 text-sm text-boda-texto focus:outline-none focus:border-boda-marron transition-colors">
-                    `;
-                    companionsFields.appendChild(div);
-                }
-            } else {
-                companionsWrapper.classList.add('hidden');
-            }
-        }
-
-        attendanceRadios.forEach(radio => {
-            radio.addEventListener('change', (e) => {
-                if (e.target.value === 'no') {
-                    guestsWrapper.classList.add('hidden');
-                } else {
-                    guestsWrapper.classList.remove('hidden');
-                }
-                renderCompanionInputs();
-            });
-        });
-
-        guestsSelect.addEventListener('change', renderCompanionInputs);
-
-        // Limitar cantidad de invitados según parámetro ?max=N en la URL
         const params = new URLSearchParams(window.location.search);
-        const maxGuestsParam = parseInt(params.get('max'), 10);
+        const rawMax = parseInt(params.get('max'), 10);
+        const maxAllowed = (!isNaN(rawMax) && rawMax >= 1 && rawMax <= 7) ? rawMax : 7;
 
-        if (!isNaN(maxGuestsParam) && maxGuestsParam >= 1 && maxGuestsParam <= 7) {
-            guestsSelect.innerHTML = '';
-            for (let i = 1; i <= maxGuestsParam; i++) {
-                const option = document.createElement('option');
-                option.value = String(i);
-                option.textContent = i === 1 ? '1 persona' : `${i} personas`;
-                guestsSelect.appendChild(option);
-            }
-            if (maxGuestsParam === 1) {
-                guestsWrapper.classList.add('hidden');
-            }
-            renderCompanionInputs();
+        // Armar las opciones del selector según ?max=N
+        guestsSelect.innerHTML = '';
+        for (let i = 1; i <= maxAllowed; i++) {
+            const option = document.createElement('option');
+            option.value = String(i);
+            option.textContent = i === 1 ? '1 persona' : `${i} personas`;
+            guestsSelect.appendChild(option);
         }
+
+        if (maxAllowed === 1) {
+            guestsWrapper.classList.add('hidden');
+            guestsSelect.value = '1';
+        } else {
+            // Por defecto muestra la cantidad máxima del link (ej: 3 si el link es ?max=3)
+            guestsSelect.value = String(maxAllowed);
+        }
+
+        function renderPeopleInputs() {
+            const total = parseInt(guestsSelect.value, 10) || 1;
+            peopleFields.innerHTML = '';
+
+            for (let i = 1; i <= total; i++) {
+                const card = document.createElement('div');
+                card.className = 'bg-white/75 border border-boda-bronce/25 rounded-2xl p-4 space-y-3';
+                card.innerHTML = `
+                    <p class="text-xs uppercase tracking-wider text-boda-marron font-bold">
+                        Persona ${i}
+                    </p>
+                    <input type="text" name="person-name" data-index="${i}" required
+                           placeholder="Nombre y Apellido"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-boda-bronce/30 text-sm text-boda-texto focus:outline-none focus:border-boda-marron transition-colors">
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="attendance-${i}" value="si" checked class="peer sr-only">
+                            <div class="text-center py-2.5 px-3 rounded-xl border border-boda-bronce/30 bg-white text-xs sm:text-sm font-medium peer-checked:bg-boda-marron peer-checked:text-boda-crema peer-checked:border-boda-marron transition-all">
+                                Asistiré
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="attendance-${i}" value="no" class="peer sr-only">
+                            <div class="text-center py-2.5 px-3 rounded-xl border border-boda-bronce/30 bg-white text-xs sm:text-sm font-medium peer-checked:bg-boda-marron peer-checked:text-boda-crema peer-checked:border-boda-marron transition-all">
+                                No asistiré
+                            </div>
+                        </label>
+                    </div>
+                `;
+                peopleFields.appendChild(card);
+            }
+        }
+
+        guestsSelect.addEventListener('change', renderPeopleInputs);
+        renderPeopleInputs();
 
         // 4. Envío del Formulario RSVP a Google Sheets
         document.getElementById('rsvp-form').addEventListener('submit', async function(e) {
             e.preventDefault();
 
             const submitBtn = document.getElementById('rsvp-submit-btn');
-            const name = document.getElementById('guest-name').value.trim();
-            const attendance = document.querySelector('input[name="attendance"]:checked').value;
-            const count = attendance === 'si' ? guestsSelect.value : '0';
             const message = document.getElementById('guest-message').value.trim();
+            const nameInputs = Array.from(document.querySelectorAll('input[name="person-name"]'));
 
-            const companionInputs = attendance === 'si'
-                ? Array.from(document.querySelectorAll('input[name="companion"]'))
-                : [];
-            const companionsList = companionInputs.map(input => input.value.trim()).filter(Boolean);
+            const people = nameInputs.map(input => {
+                const idx = input.getAttribute('data-index');
+                const att = document.querySelector(`input[name="attendance-${idx}"]:checked`).value;
+                return {
+                    name: input.value.trim(),
+                    attending: att === 'si'
+                };
+            });
+
+            const attendingList = people.filter(p => p.attending).map(p => p.name);
+            const notAttendingList = people.filter(p => !p.attending).map(p => p.name);
+            const details = people.map(p => `${p.name}: ${p.attending ? 'Asistiré' : 'No asistiré'}`).join(' | ');
 
             const payload = {
-                name,
-                attendance: attendance === 'si' ? 'Sí' : 'No',
-                guestsCount: count,
-                companions: companionsList.join(', '),
+                name: people.map(p => p.name).join(', '),
+                attendance: attendingList.length > 0 ? 'Sí' : 'No',
+                guestsCount: String(attendingList.length),
+                companions: details,
                 message
             };
 
@@ -454,16 +458,18 @@
                 const bodyEl = document.getElementById('success-body');
                 const companionsInfoEl = document.getElementById('success-companions');
 
-                if (attendance === 'si') {
-                    titleEl.textContent = `¡Gracias, ${name}!`;
-                    bodyEl.textContent = `Confirmamos tu asistencia (${count} ${count === '1' ? 'persona' : 'personas'}). ¡Qué alegría compartir este momento juntos!`;
-                    companionsInfoEl.textContent = companionsList.length > 0
-                        ? `Acompañantes registrados: ${companionsList.join(', ')}`
-                        : '';
+                if (attendingList.length > 0) {
+                    titleEl.textContent = '¡Muchas gracias por confirmar!';
+                    bodyEl.textContent = `Confirmamos la asistencia de ${attendingList.length} ${attendingList.length === 1 ? 'persona' : 'personas'}. ¡Qué alegría compartir este momento juntos!`;
+                    const parts = [`Asisten: ${attendingList.join(', ')}`];
+                    if (notAttendingList.length > 0) {
+                        parts.push(`No asisten: ${notAttendingList.join(', ')}`);
+                    }
+                    companionsInfoEl.textContent = parts.join(' · ');
                 } else {
-                    titleEl.textContent = `¡Gracias por avisarnos, ${name}!`;
-                    bodyEl.textContent = 'Lamentamos que no puedas acompañarnos, pero agradecemos mucho tu cariño y buenos deseos.';
-                    companionsInfoEl.textContent = '';
+                    titleEl.textContent = '¡Gracias por avisarnos!';
+                    bodyEl.textContent = 'Lamentamos que no puedan acompañarnos, pero agradecemos mucho su cariño y buenos deseos.';
+                    companionsInfoEl.textContent = `No asisten: ${notAttendingList.join(', ')}`;
                 }
 
                 this.classList.add('hidden');
@@ -479,7 +485,7 @@
         function resetRsvp() {
             document.getElementById('rsvp-success').classList.add('hidden');
             document.getElementById('rsvp-form').classList.remove('hidden');
-            renderCompanionInputs();
+            renderPeopleInputs();
         }
     </script>
 </body>
