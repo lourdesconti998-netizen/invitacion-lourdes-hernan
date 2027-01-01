@@ -72,14 +72,14 @@
 
         <!-- Contenido Central de Portada -->
         <div class="relative z-10 max-w-2xl mx-auto text-center flex flex-col items-center my-auto">
-          <span class="uppercase tracking-[0.35em] text-xs sm:text-sm text-boda-crema/80 mb-6 font-light">
+            <span class="font-serif uppercase tracking-[0.25em] text-xl sm:text-3xl text-boda-crema/95 mb-6 font-medium">
                 ¡Nos casamos!
             </span>
 
             <!-- Nombres en fuente caligráfica -->
             <h1 class="font-script text-6xl sm:text-8xl md:text-9xl text-boda-crema leading-[0.95] drop-shadow-sm mb-8">
                 Lourdes &amp;<br>
-                <span class="inline-block mt-1 sm:mt-2">Hernán</span>
+                <span class="inline-block mt-1 sm:mt-2">Hernan</span>
             </h1>
 
             <!-- Línea divisoria delicada -->
@@ -87,7 +87,7 @@
 
             <!-- Mensaje principal -->
             <p class="font-serif text-xl sm:text-2xl md:text-3xl text-boda-crema/95 font-normal leading-relaxed max-w-lg">
-                Nos gustaria que nos acompañes en este gran momento
+                Nos casamos y queremos que seas parte de este momento tan importante para nosotros
             </p>
         </div>
 
@@ -196,7 +196,7 @@
                 </h2>
 
                 <p class="font-serif text-xl sm:text-2xl uppercase leading-relaxed text-boda-texto max-w-2xl mx-auto">
-                    Luego de la ceremonia, te esperamos para almorzar y brindar juntos en <span class="font-semibold text-boda-marron">Barbacoa del Zoo</span>
+                    Luego de la ceremonia, te esperamos para celebrar juntos en <span class="font-semibold text-boda-marron">Barbacoa del Zoo</span>
                 </p>
 
                 <p class="font-serif text-lg sm:text-xl uppercase tracking-wider text-boda-texto/85 mt-2">
@@ -231,11 +231,11 @@
                     <div class="text-center mb-8">
                         <span class="font-script text-4xl sm:text-5xl text-boda-marron block mb-1">Confirmar Asistencia</span>
                         <p class="font-serif text-lg text-boda-texto/80">
-                            Tu presencia es nuestro mejor regalo. Por favor completa el formulario.
+                            Tu presencia es nuestro mejor regalo. Por favor confirmá antes del 4 de febrero.
                         </p>
                     </div>
 
-                   <!-- Formulario RSVP -->
+                    <!-- Formulario RSVP -->
                     <form id="rsvp-form" class="space-y-5">
                         <!-- Selector de cantidad (solo se muestra si el link permite más de 1 persona) -->
                         <div id="guests-count-wrapper">
@@ -296,7 +296,7 @@
 
     <!-- ==================== FOOTER ==================== -->
     <footer class="bg-boda-marron text-boda-crema/90 py-10 px-6 text-center">
-        <p class="font-script text-4xl sm:text-5xl text-boda-crema mb-2">Lourdes &amp; Hernán</p>
+        <p class="font-script text-4xl sm:text-5xl text-boda-crema mb-2">Lourdes &amp; Hernan</p>
         <p class="font-serif text-sm tracking-[0.25em] uppercase text-boda-crema/70">27 de Febrero · Montevideo</p>
     </footer>
 
@@ -328,7 +328,7 @@
                 'BEGIN:VEVENT',
                 'DTSTART:20270227T133000Z',
                 'DTEND:20270227T180000Z',
-                'SUMMARY:Boda de Lourdes & Hernán',
+                'SUMMARY:Boda de Lourdes & Hernan',
                 'DESCRIPTION:Ceremonia Religiosa en Parroquia San Antonio y Santa Clara (10:30 AM) y luego Brindis en Barbacoa del Zoo (Dr. José Luis Bado 3172). Vestimenta: Semiformal.',
                 'LOCATION:Parroquia San Antonio y Santa Clara, Canelones 1660, Montevideo',
                 'END:VEVENT',
@@ -350,7 +350,7 @@
             setTimeout(() => toast.classList.add('opacity-0'), 3200);
         }
 
-   // 3. Bloques individuales por persona con Asistiré / No asistiré
+        // 3. Bloques individuales por persona con Asistiré / No asistiré
         const guestsWrapper = document.getElementById('guests-count-wrapper');
         const guestsSelect = document.getElementById('guests-count');
         const peopleFields = document.getElementById('people-fields');
@@ -359,7 +359,6 @@
         const rawMax = parseInt(params.get('max'), 10);
         const maxAllowed = (!isNaN(rawMax) && rawMax >= 1 && rawMax <= 7) ? rawMax : 7;
 
-        // Armar las opciones del selector según ?max=N
         guestsSelect.innerHTML = '';
         for (let i = 1; i <= maxAllowed; i++) {
             const option = document.createElement('option');
@@ -372,7 +371,6 @@
             guestsWrapper.classList.add('hidden');
             guestsSelect.value = '1';
         } else {
-            // Por defecto muestra la cantidad máxima del link (ej: 3 si el link es ?max=3)
             guestsSelect.value = String(maxAllowed);
         }
 
